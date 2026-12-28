@@ -1,0 +1,38 @@
+{{ $data := index hugo.Data site.Language.Lang }}
+<section class="container anchor pb-5 research-section publication-list" id="{{ .section.id }}" aria-labelledby="publications-title">
+  <h1 class="text-center" id="publications-title">{{ .section.name }}</h1>
+  {{ partial "research-filters.html" .section }}
+  <p class="text-center publication-note">* Equal contribution · <a href="{{ (index $data.author.contactInfo "google scholar").url }}">Google Scholar ↗</a></p>
+  <div id="publications-list">
+    {{ range $year := sort (uniq (collections.Apply $data.research.papers "index" "." "year")) "value" "desc" }}
+      <section class="publication-year">
+        <h2>{{ $year }}</h2>
+        <ul class="list-unstyled">
+          {{ range where $data.research.papers "year" $year }}
+            <li data-category="{{ delimit .tags "," }}">
+              <div class="citation">
+                <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+                <span class="venue">{{ .venue }} {{ .year }}</span>
+                {{ with .award }}<strong class="distinction">{{ . }}</strong>{{ end }}
+              </div>
+              <div class="paper-authors">
+                {{- range $i, $name := split .authors ", " -}}
+                  {{- if $i }}, {{ end -}}
+                  {{- $author := strings.TrimSuffix "*" $name -}}
+                  {{- if eq $author $data.author.name -}}
+                    <strong>{{ $name }}</strong>
+                  {{- else if index $data.authors $author -}}
+                    <a href="{{ index $data.authors $author }}">{{ $name }}</a>
+                  {{- else -}}
+                    {{ $name }}
+                  {{- end -}}
+                {{- end -}}
+              </div>
+              <div class="publication-links">{{ partial "research-links.html" . }}</div>
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </div>
+</section>

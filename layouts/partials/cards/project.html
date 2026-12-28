@@ -1,29 +1,21 @@
-{{ $hasRepo := and .repo (ne .repo "#") }}
-{{ $primaryURL := .url | default .website | default (cond $hasRepo .repo "") }}
-<article class="card project-card" data-category="{{ delimit .tags "," }}">
+<article class="card project-card" data-category="{{ delimit .tags "," }}{{ if .featured }},featured{{ end }}"{{ if not .featured }} hidden{{ end }}>
   {{ with resources.Get .image }}
     {{ $original := . }}
     {{ $thumbnail := . }}
     {{ if ne .MediaType.SubType "svg" }}
       {{ $thumbnail = .Fit "1000x700 webp" }}
     {{ end }}
-    <a class="project-figure" href="{{ $original.RelPermalink }}" target="_blank" rel="noopener" aria-label="View figure for {{ $.name }}">
-      <img src="{{ $thumbnail.RelPermalink }}" alt="{{ $.imageAlt | default (printf "%s — overview from the paper" $.name) }}" loading="lazy" decoding="async" {{ if ne .MediaType.SubType "svg" }}width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}"{{ end }} />
+    <a class="project-figure" href="{{ $original.RelPermalink }}" target="_blank" rel="noopener" aria-label="View figure for {{ $.title }}">
+      <img src="{{ $thumbnail.RelPermalink }}" alt="{{ $.imageAlt | default (printf "%s — overview from the paper" $.title) }}" loading="lazy" decoding="async" {{ if ne .MediaType.SubType "svg" }}width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}"{{ end }} />
     </a>
   {{ end }}
   <div class="project-heading">
-    <h3 class="project-title">{{ with $primaryURL }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ if $primaryURL }}</a>{{ end }}</h3>
-    <div class="project-meta"><span>{{ .role }}</span><span>{{ .timeline }}</span></div>
+    <h3 class="project-title"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+    <div class="project-meta"><span title="{{ .timeline }}">{{ .role }}</span><span>{{ .venue }} {{ .year }}</span></div>
+    {{ with .award }}<strong class="distinction">{{ . }}</strong>{{ end }}
   </div>
   <div class="project-summary">{{ .summary | markdownify }}</div>
   <div class="project-footer">
-    <div class="project-tags" aria-label="Research areas">
-      {{ range .tags }}<span class="badge btn-info">{{ . }}</span>{{ end }}
-    </div>
-    <div class="project-links">
-      {{ with .url }}<a class="btn btn-outline-info btn-sm" href="{{ . }}" target="_blank" rel="noopener">Paper</a>{{ end }}
-      {{ if $hasRepo }}<a class="btn btn-outline-info btn-sm" href="{{ .repo }}" target="_blank" rel="noopener">Code</a>{{ end }}
-      {{ with .website }}<a class="btn btn-outline-info btn-sm" href="{{ . }}" target="_blank" rel="noopener">Website</a>{{ end }}
-    </div>
+    <div class="project-links">{{ partial "research-links.html" . }}</div>
   </div>
 </article>

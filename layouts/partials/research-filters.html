@@ -1,0 +1,9 @@
+<div class="research-filters" role="group" aria-label="Filter {{ .name }}">
+  {{ $selected := eq .id "projects" }}
+  {{ $options := slice "All" "Quantization" "Sparsity" "Training" "Inference" }}
+  {{ if $selected }}{{ $options = union (slice "Featured") $options }}{{ end }}
+  {{ range $options }}
+    {{ $active := eq . (cond $selected "Featured" "All") }}
+    <button type="button" data-filter="{{ lower . }}" aria-pressed="{{ $active }}" aria-controls="{{ $.id }}-list">{{ . }}</button>
+  {{ end }}
+</div>

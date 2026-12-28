@@ -1,0 +1,472 @@
+# One record per paper. Add image, role, timeline and summary for a project card.
+# Set featured to true to include that card in the default selection.
+# Tag the stages the work targets. A speed benchmark alone does not imply an
+# inference method. Use quantization and sparsity when the method itself
+# uses them, not just a downstream application.
+papers:
+- title: "Video DeltaNet: A Video-Native Hybrid Attention for Livestream Video Generation"
+  year: 2026
+  venue: arXiv
+  authors: >-
+    Haocheng Xi, Yiming Xie, Hexu Zhao, Yiwen Zhang, Michael Liu, Thomas Creavin, Kurt Keutzer,
+    Xiuyu Li, Zhaoyang Lv, Chenfeng Xu, Haiwen Feng
+  url: https://arxiv.org/abs/2609.20744
+  repo: https://github.com/OpenVDN/vdn-minimax-h3
+  website: https://openvdn.github.io/
+  weights: https://huggingface.co/OpenVDN/vdn-minimax-h3
+  inference: https://github.com/FlashML-org/FreeVideo
+  tags: [training]
+  featured: true
+  role: First Author
+  timeline: Sep 2026
+  image: images/vdn_overview.svg
+  imageAlt: >-
+    Video DeltaNet architecture combining local softmax attention and bidirectional Video Delta
+    Attention.
+  imageSource: https://arxiv.org/html/2609.20744v3/figure3.svg
+  summary: >-
+    We train Video DeltaNet in stages, first aligning its new memory branch with a pretrained
+    video model, then fine-tuning it alongside local attention. On eight B200 GPUs, VDN-H3
+    generates a 14.4-second 768p video in about 9 seconds after warm-up, including 6.9 seconds
+    of denoising.
+
+- title: "MosaiChunk: Compositing Spatio-Temporal Memory for Autoregressive Video Generation"
+  year: 2027
+  venue: ICLR
+  authors: >-
+    Yiwen Zhang, Haocheng Xi, Michael Tian-Yue Liu, Alexei A. Efros, Hadar Averbuch-Elor, Qianqian
+    Wang, Haiwen Feng
+  url: https://arxiv.org/abs/2610.02153
+  repo: https://github.com/mosaichunk/MosaiChunk
+  website: https://mosaichunk.github.io/
+  weights: https://huggingface.co/mosaichunk/MosaiChunk
+  dataset: https://huggingface.co/datasets/mosaichunk/RememBench
+  tags: [training, inference]
+  featured: true
+  role: Co-Author
+  timeline: Oct 2026
+  image: images/mosaichunk_overview.png
+  imageAlt: >-
+    MosaiChunk preserves the same cookie when a tin closes and reopens by retrieving historical
+    visual memory.
+  imageSource: https://arxiv.org/html/2610.02153v1/teaser.png
+  summary: >-
+    We use self-distillation to train a lightweight memory router while keeping the video
+    generator frozen. The router retrieves details from earlier frames in the KV cache so
+    objects look consistent when they reappear hundreds of frames later.
+
+- title: "LeapQuant: Efficient Linear Attention with Accurate Recurrent State Quantization"
+  year: 2027
+  venue: ICLR
+  authors: >-
+    Yi Pan*, Haocheng Xi*, Kan Zhu, Xingyang Li, Yibo Wu, Mayank Mishra, Hongtao Zhang, William X.
+    Zheng, Baris Kasikci, Song Han, Kurt Keutzer, Rishabh Iyer, Ion Stoica
+  url: https://arxiv.org/abs/2609.38166
+  repo: https://github.com/leapquant/LeapQuant
+  website: https://leapquant.github.io/
+  tags: [quantization, inference]
+  featured: true
+  role: Co-First Author
+  timeline: Sep 2026
+  image: images/leapquant_overview.svg
+  imageAlt: >-
+    LeapQuant compares per-token state quantization with per-window quantization and buffered
+    high-precision updates.
+  imageSource: https://arxiv.org/html/2609.38166v1/per-window-quantization-paper.svg
+  summary: >-
+    LeapQuant compresses the recurrent state of linear attention to 8 bits without retraining. It
+    keeps sensitive updates in high precision and speeds up attention kernels by 2.05–3.70× across
+    the Qwen, Kimi, and GLM model families.
+
+- title: "LoSA: Locality Aware Sparse Attention in Diffusion Language Models"
+  year: 2026
+  venue: ICML
+  authors: >-
+    Haocheng Xi, Harman Singh, Yuezhou Hu, Coleman Hooper, Rishabh Tiwari, Aditya Tomar, Minjae Lee,
+    Wonjun Kang, Michael W. Mahoney, Chenfeng Xu, Kurt Keutzer, Amir Gholami
+  url: https://arxiv.org/abs/2604.12056
+  proceedings: https://proceedings.mlr.press/v306/xi26d.html
+  tags: [sparsity, inference]
+  role: First Author
+  timeline: Apr 2026
+  image: images/losa_overview.png
+  summary: >-
+    We address KV inflation in block-wise diffusion language models by reusing prefix-attention
+    results for stable tokens and computing sparse attention only for active tokens. This reduces
+    the union of KV pages loaded at each denoising step. LoSA reaches up to 4.14× attention speedup
+    on RTX A6000 GPUs while preserving near-dense accuracy.
+
+- title: "Flash-KMeans: Fast and Memory-Efficient Exact K-Means"
+  year: 2026
+  venue: NeurIPS
+  authors: >-
+    Shuo Yang*, Haocheng Xi*, Yilong Zhao, Muyang Li, Xiaoze Fan, Jintao Zhang, Han Cai, Yujun Lin,
+    Xiuyu Li, Kurt Keutzer, Song Han, Chenfeng Xu, Ion Stoica
+  url: https://arxiv.org/abs/2603.09229
+  repo: https://github.com/svg-project/flash-kmeans
+  tags: [training, inference]
+  role: Co-First Author
+  timeline: Mar 2026
+  image: images/flashkmeans_overview.png
+  summary: >-
+    We redesign exact k-means around GPU memory traffic and atomic contention. FlashAssign fuses
+    distance computation with online argmin, avoiding the full distance matrix; a sort-inverse
+    update converts scattered atomic writes into localized reductions. On H200 GPUs, Flash-KMeans
+    achieves up to 17.9× end-to-end speedup over the strongest evaluated baselines.
+
+- title: "Quant VideoGen: Auto-Regressive Long Video Generation via 2-Bit KV-Cache Quantization"
+  year: 2026
+  venue: ICML
+  authors: >-
+    Haocheng Xi*, Shuo Yang*, Yilong Zhao, Muyang Li, Han Cai, Xingyang Li, Yujun Lin, Zhuoyang
+    Zhang, Jintao Zhang, Xiuyu Li, Zhiying Xu, Jun Wu, Chenfeng Xu, Ion Stoica, Song Han, Kurt
+    Keutzer
+  url: https://arxiv.org/abs/2602.02958
+  proceedings: https://proceedings.mlr.press/v306/xi26f.html
+  repo: https://github.com/svg-project/Quant-VideoGen
+  tags: [quantization, inference]
+  role: Co-First Author
+  timeline: Feb 2026
+  image: images/qvg_overview.png
+  summary: >-
+    We compress the growing KV cache of autoregressive video diffusion models with a training-free,
+    2-bit quantization framework. Semantic-aware smoothing exploits spatiotemporal redundancy, and
+    progressive residual quantization preserves fine detail. Across LongCat Video, HY WorldPlay, and
+    Self Forcing, QVG reduces KV-cache memory by up to 7× with less than 4% end-to-end latency
+    overhead.
+
+- title: "Jet-RL: Enabling On-Policy FP8 Reinforcement Learning with Unified Training and Rollout Precision Flow"
+  year: 2026
+  venue: arXiv
+  authors: >-
+    Haocheng Xi, Charlie Ruan, Peiyuan Liao, Yujun Lin, Han Cai, Yilong Zhao, Shuo Yang, Kurt
+    Keutzer, Song Han, Ligeng Zhu
+  url: https://arxiv.org/abs/2601.14243
+  tags: [quantization, training]
+  role: First Author
+  timeline: Jan 2026
+  image: images/jetrl_overview.png
+  summary: >-
+    We identify numerical mismatch between BF16 training and FP8 rollout as a cause of instability
+    in long-horizon reinforcement learning. Jet-RL unifies the FP8 precision flow across both stages
+    to keep optimization stable without inter-step calibration. It delivers up to 33% rollout
+    speedup, 41% training speedup, and 16% end-to-end speedup over BF16.
+
+- title: "StreamDiffusion V2: A Streaming System for Dynamic and Interactive Video Generation"
+  year: 2026
+  venue: MLSys
+  award: Best Research Paper Award
+  authors: >-
+    Tianrui Feng, Zhi Li, Shuo Yang, Haocheng Xi, Muyang Li, Xiuyu Li, Lvmin Zhang, Keting Yang,
+    Kelly Peng, Song Han, Maneesh Agrawala, Kurt Keutzer, Akio Kodaira, Chenfeng Xu
+  url: https://arxiv.org/abs/2511.07399
+  repo: https://github.com/chenfengxu714/StreamDiffusionV2
+  website: https://streamdiffusionv2.github.io/
+  tags: [inference]
+  featured: true
+  role: Core Contributor
+  timeline: Nov 2025
+  image: images/streamdiffusion_overview.png
+  summary: >-
+    StreamDiffusion V2 schedules work across GPUs to keep interactive video generation on time. A
+    14B model produces its first frame within half a second and sustains 58.28 FPS on four H100
+    GPUs.
+
+- title: "Residual Context Diffusion Language Models"
+  year: 2026
+  venue: ICML
+  authors: >-
+    Yuezhou Hu, Harman Singh, Monishwaran Maheswaran, Haocheng Xi, Coleman Hooper, Jintao Zhang,
+    Aditya Tomar, Michael W. Mahoney, Sewon Min, Mehrdad Farajtabar, Kurt Keutzer, Amir Gholami,
+    Chenfeng Xu
+  url: https://arxiv.org/abs/2601.22954
+  proceedings: https://proceedings.mlr.press/v306/hu26as.html
+  tags: [inference, training]
+
+- title: "SpargeAttention2: Trainable Sparse Attention via Hybrid Top-k+Top-p Masking and Distillation Fine-Tuning"
+  year: 2026
+  venue: NeurIPS
+  authors: >-
+    Jintao Zhang, Kai Jiang, Chendong Xiang, Weiqi Feng, Yuezhou Hu, Haocheng Xi, Jianfei Chen, Jun
+    Zhu
+  url: https://arxiv.org/abs/2602.13515
+  tags: [sparsity, training, inference]
+
+- title: "FourTune: Towards Fully 4-Bit Efficient Post-Training for Diffusion Models"
+  year: 2026
+  venue: ICML
+  authors: >-
+    Bowen Xue, Zihan Min, Xingyang Li, Zhekai Zhang, Haocheng Xi, Lvmin Zhang, Maneesh Agrawala,
+    Jun-Yan Zhu, Song Han, Yujun Lin, Muyang Li
+  url: https://arxiv.org/abs/2607.05711
+  proceedings: https://proceedings.mlr.press/v306/xue26i.html
+  tags: [quantization, training]
+
+- title: "FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution"
+  year: 2026
+  venue: arXiv
+  authors: >-
+    Shuo Yang, Xiaoze Fan, Melissa Pan, Haocheng Xi, Zhe Wang, Shanlin Sun, Kurt Keutzer, Song Han,
+    Matei Zaharia, Chenfeng Xu, Ion Stoica
+  url: https://arxiv.org/abs/2608.16157
+  repo: https://github.com/FlashML-org/FreeToken
+  tags: [inference]
+
+- title: "VC-Attention: Value Smoothing and Softmax Casting for Low-bit Attention"
+  year: 2026
+  venue: arXiv
+  authors: >-
+    Xingyang Li, Dongyun Zou, Shining Zhang, Jiacheng Chen, Haocheng Xi, Lvmin Zhang, Jun-Yan Zhu,
+    Song Han, Zhekai Zhang, Yujun Lin, Muyang Li
+  url: https://arxiv.org/abs/2609.15810
+  tags: [quantization, inference]
+
+- title: "DC-Gen: Post-Training Diffusion Acceleration with Deeply Compressed Latent Space"
+  year: 2026
+  venue: ECCV
+  authors: >-
+    Wenkun He, Yuchao Gu, Junyu Chen, Junyi Wu, Wenhang Ge, Dongyun Zou, Yujun Lin, Zhekai Zhang,
+    Haocheng Xi, Muyang Li, Ligeng Zhu, Yuyang Zhao, Jincheng Yu, Junsong Chen, Enze Xie, Song Han,
+    Han Cai
+  url: https://arxiv.org/abs/2509.25180
+  proceedings: https://link.springer.com/chapter/10.1007/978-3-032-37196-6_14
+  repo: https://github.com/dc-ai-projects/DC-Gen
+  tags: [training, inference]
+
+- title: "SVG-EAR: Parameter-Free Linear Compensation for Sparse Video Generation via Error-aware Routing"
+  year: 2026
+  venue: ECCV
+  authors: >-
+    Xuanyi Zhou, Qiuyang Mang, Shuo Yang, Haocheng Xi, Jintao Zhang, Huanzhi Mao, Joseph E.
+    Gonzalez, Kurt Keutzer, Ion Stoica, Alvin Cheung
+  url: https://arxiv.org/abs/2603.08982
+  tags: [sparsity, inference]
+
+- title: "SLA: Beyond Sparsity in Diffusion Transformers via Fine-Tunable Sparse-Linear Attention"
+  year: 2026
+  venue: ICLR
+  authors: >-
+    Jintao Zhang, Haoxu Wang, Kai Jiang, Shuo Yang, Kaiwen Zheng, Haocheng Xi, Ziteng Wang, Hongzhou
+    Zhu, Min Zhao, Ion Stoica, Joseph E. Gonzalez, Jianfei Chen, Jun Zhu
+  url: https://arxiv.org/abs/2509.24006
+  tags: [sparsity, training, inference]
+
+- title: "DeltaQuant: 4-bit Video Diffusion Models with Spatiotemporal Delta Smoothing"
+  year: 2026
+  venue: CVPR
+  authors: >-
+    Xingyang Li*, Samuel Tesfai*, Zhekai Zhang, Haocheng Xi, Shuo Yang, Lvmin Zhang, Yufei Sun,
+    Kelly Peng, Maneesh Agrawala, Ion Stoica, Kurt Keutzer, Jun-Yan Zhu, Song Han, Yujun Lin, Muyang
+    Li
+  url: https://hanlab.mit.edu/projects/deltaquant
+  tags: [quantization, inference]
+
+- title: "Sparse VideoGen 2: Accelerate Video Generation with Sparse Attention via Semantic-Aware Permutation"
+  year: 2025
+  venue: NeurIPS
+  award: Spotlight
+  authors: >-
+    Shuo Yang*, Haocheng Xi*, Yilong Zhao, Muyang Li, Jintao Zhang, Han Cai, Yujun Lin, Xiuyu Li,
+    Chenfeng Xu, Kelly Peng, Jianfei Chen, Song Han, Kurt Keutzer, Ion Stoica
+  url: https://arxiv.org/abs/2505.18875
+  repo: https://github.com/svg-project/Sparse-VideoGen
+  website: https://svg-project.github.io/
+  tags: [sparsity, inference]
+  featured: true
+  role: Co-First Author
+  timeline: Feb 2025 - Jun 2025
+  image: images/svg_2_overview.png
+  summary: >-
+    Sparse VideoGen 2 groups video tokens by what they depict, so attention can skip irrelevant
+    regions. Reordering tokens for GPU kernels speeds up HunyuanVideo by up to 2.30× and Wan 2.1 by
+    up to 1.89× without retraining.
+
+- title: "Oscillation-Reduced MXFP4 Training for Vision Transformers"
+  year: 2025
+  venue: ICML
+  authors: >-
+    Yuxiang Chen, Haocheng Xi, Jun Zhu, Jianfei Chen
+  url: https://arxiv.org/abs/2502.20853
+  repo: https://github.com/thu-ml/TetraJet-MXFP4Training
+  tags: [quantization, training]
+  role: Co-Author
+  timeline: Feb 2025
+  image: images/tetrajet_overview.svg
+  imageAlt: >-
+    TetraJet linear layer with MXFP4 quantizers for forward and backward computation.
+  imageSource: https://arxiv.org/html/2502.20853v2/Method-LinearLayer.svg
+  summary: >-
+    We introduce TetraJet for MXFP4 training and identify weight oscillation around quantization
+    boundaries as a key source of accuracy loss. Truncation-free scaling and double quantization
+    improve numerical accuracy; an EMA quantizer and adaptive ramping optimizer stabilize training.
+    On vision transformers, these techniques reduce accuracy degradation by more than 50% relative
+    to the evaluated baseline.
+
+- title: "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference"
+  year: 2025
+  venue: ICML
+  authors: >-
+    Jintao Zhang, Chendong Xiang, Haofeng Huang, Jia Wei, Haocheng Xi, Jun Zhu, Jianfei Chen
+  url: https://arxiv.org/abs/2502.18137
+  repo: https://github.com/thu-ml/SpargeAttn
+  tags: [quantization, sparsity, inference]
+  role: Contributor
+  timeline: Sep 2024 - Feb 2025
+  image: images/sparge_overview.png
+  summary: >-
+    We accelerate attention across language, image, and video models using a training-free
+    combination of sparsity and quantization. A first online filter predicts important attention
+    regions and skips unnecessary matrix multiplications. A second, softmax-aware filter removes
+    additional work with no extra filtering overhead, preserving end-to-end model quality across
+    diverse workloads.
+
+- title: "QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache"
+  year: 2025
+  venue: ICML
+  authors: >-
+    Rishabh Tiwari*, Haocheng Xi*, Aditya Tomar*, Coleman Hooper, Sehoon Kim, Maxwell Horton, Mahyar
+    Najibi, Michael W. Mahoney, Kurt Keutzer, Amir Gholami
+  url: https://arxiv.org/abs/2502.10424
+  tags: [quantization, inference]
+  role: Co-First Author
+  timeline: Sep 2024 - Feb 2025
+  image: images/quantspec_overview.png
+  summary: >-
+    We accelerate long-context generation through self-speculative decoding with 4-bit draft weights
+    and a hierarchical quantized KV cache. The draft shares the target model’s architecture, keeping
+    proposals accurate while reducing memory traffic. QuantSpec maintains acceptance rates above
+    90%, achieves up to approximately 2.5× end-to-end speedup, and uses about 1.3× less memory than
+    sparse-cache alternatives.
+
+- title: "Sparse VideoGen: Accelerating Video Diffusion Transformers with Spatial-Temporal Sparsity"
+  year: 2025
+  venue: ICML
+  authors: >-
+    Haocheng Xi*, Shuo Yang*, Yilong Zhao, Chenfeng Xu, Muyang Li, Xiuyu Li, Yujun Lin, Han Cai,
+    Jintao Zhang, Dacheng Li, Jianfei Chen, Ion Stoica, Kurt Keutzer, Song Han
+  url: https://arxiv.org/abs/2502.01776
+  repo: https://github.com/svg-project/Sparse-VideoGen
+  website: https://svg-project.github.io/
+  tags: [sparsity, inference]
+  role: Co-First Author
+  timeline: Sep 2024 - Feb 2025
+  image: images/svg_overview.png
+  summary: >-
+    We reveal complementary spatial and temporal patterns in video-transformer attention and select
+    the appropriate sparse computation for each head through online profiling. Hardware-aware tensor
+    layouts and custom kernels make these patterns efficient on GPUs. Without retraining, SVG
+    preserves video quality while reaching 2.28× and 2.33× end-to-end speedup on CogVideoX-v1.5 and
+    HunyuanVideo.
+
+- title: "NVILA: Efficient Frontier Visual Language Models"
+  year: 2025
+  venue: CVPR
+  authors: >-
+    Zhijian Liu, Ligeng Zhu, Baifeng Shi, Zhuoyang Zhang, Yuming Lou, Shang Yang, Haocheng Xi, Shiyi
+    Cao, Yuxian Gu, Dacheng Li, Xiuyu Li, Yunhao Fang, Yukang Chen, Cheng-Yu Hsieh, De-An Huang,
+    An-Chieh Cheng, Vishwesh Nath, Jinyi Hu, Sifei Liu, Ranjay Krishna, Daguang Xu, Xiaolong Wang,
+    Pavlo Molchanov, Jan Kautz, Hongxu Yin, Song Han, Yao Lu
+  url: https://arxiv.org/abs/2412.04468
+  repo: https://github.com/NVlabs/VILA
+  tags: [quantization, training, inference]
+  role: Contributor
+  timeline: Mar 2024 - Nov 2024
+  image: images/vila_overview.png
+  summary: >-
+    We develop efficient vision-language models with a scale-then-compress design: increase image
+    resolution and video length, then compress visual tokens. Optimizations span training,
+    fine-tuning, and inference while maintaining competitive accuracy on image and video benchmarks.
+    NVILA reduces training cost by 1.9–5.1×, prefill latency by 1.6–2.2×, and decoding latency by
+    1.2–2.8×.
+
+- title: "COAT: Compressing Optimizer States and Activations for Memory-Efficient FP8 Training"
+  year: 2025
+  venue: ICLR
+  authors: >-
+    Haocheng Xi, Han Cai, Ligeng Zhu, Yao Lu, Kurt Keutzer, Jianfei Chen, Song Han
+  url: https://arxiv.org/abs/2410.19313
+  repo: https://github.com/NVlabs/COAT
+  website: https://nvlabs.github.io/COAT/
+  tags: [quantization, training]
+  featured: true
+  role: First Author
+  timeline: Feb 2024 - Sep 2024
+  image: images/coat8_overview.png
+  summary: >-
+    COAT stores optimizer states and activations in FP8. Across language and vision-language models,
+    it cuts memory use by a factor of 1.54 and speeds up training by 1.43× compared with BF16, with
+    nearly identical model quality.
+
+- title: "XQuant: Breaking the Memory Wall for LLM Inference with KV Cache Rematerialization"
+  year: 2025
+  venue: arXiv
+  authors: >-
+    Aditya Tomar, Coleman Hooper, Minjae Lee, Haocheng Xi, Rishabh Tiwari, Wonjun Kang, Luca
+    Manolache, Michael W. Mahoney, Kurt Keutzer, Amir Gholami
+  url: https://arxiv.org/abs/2508.10395
+  tags: [quantization, inference]
+
+- title: "Radial Attention: O(n log n) Sparse Attention with Energy Decay for Long Video Generation"
+  year: 2025
+  venue: NeurIPS
+  authors: >-
+    Xingyang Li*, Muyang Li*, Tianle Cai, Haocheng Xi, Shuo Yang, Yujun Lin, Lvmin Zhang, Songlin
+    Yang, Jinbo Hu, Kelly Peng, Maneesh Agrawala, Ion Stoica, Kurt Keutzer, Song Han
+  url: https://arxiv.org/abs/2506.19852
+  repo: https://github.com/mit-han-lab/radial-attention
+  website: https://hanlab.mit.edu/projects/radial-attention
+  tags: [sparsity, training, inference]
+
+- title: "Jet-Nemotron: Efficient Language Model with Post Neural Architecture Search"
+  year: 2025
+  venue: NeurIPS
+  authors: >-
+    Yuxian Gu, Qinghao Hu, Shang Yang, Haocheng Xi, Junyu Chen, Song Han, Han Cai
+  url: https://arxiv.org/abs/2508.15884
+  tags: [training, inference]
+
+- title: "Arbitrage: Efficient Reasoning via Advantage-Aware Speculation"
+  year: 2025
+  venue: arXiv
+  authors: >-
+    Monishwaran Maheswaran*, Rishabh Tiwari*, Yuezhou Hu*, Kerem Dilmen, Coleman Hooper, Haocheng
+    Xi, Nicholas Lee, Mehrdad Farajtabar, Michael W. Mahoney, Kurt Keutzer, Amir Gholami
+  url: https://arxiv.org/abs/2512.05033
+  website: https://www.monishwaran.com/arbitrage.html
+  tags: [training, inference]
+
+- title: "Jetfire: Efficient and Accurate Transformer Pretraining with INT8 Data Flow and Per-Block Quantization"
+  year: 2024
+  venue: ICML
+  award: Spotlight
+  authors: >-
+    Haocheng Xi, Yuxiang Chen, Kang Zhao, Kai Jun Teh, Jianfei Chen, Jun Zhu
+  url: https://arxiv.org/abs/2403.12422
+  repo: https://github.com/thu-ml/Jetfire-INT8Training/tree/main
+  tags: [quantization, training]
+  role: First Author
+  timeline: Sep 2023 - Jan 2024
+  image: images/jetfire_overview.png
+  summary: >-
+    We keep transformer computations in an INT8 data flow to reduce repeated quantization and memory
+    transfers. Per-block quantization controls numerical error, enabling pretraining accuracy
+    comparable to FP16. For a standard transformer block, Jetfire achieves 1.42× end-to-end training
+    speedup and 1.49× lower memory usage than the FP16 baseline.
+
+- title: "Training Transformers with 4-bit Integers"
+  year: 2023
+  venue: NeurIPS
+  authors: >-
+    Haocheng Xi, Changhao Li, Jianfei Chen, Jun Zhu
+  url: https://arxiv.org/abs/2306.11987
+  repo: https://github.com/haochengxi/Train_Transformers_with_INT4
+  tags: [quantization, sparsity, training]
+  role: First Author
+  timeline: Apr 2022 - Dec 2022
+  image: images/int4train_overview.png
+  summary: >-
+    We enable INT4 matrix multiplication in both forward and backward passes on existing GPUs. A
+    Hadamard quantizer suppresses activation outliers; bit splitting and leverage-score sampling
+    preserve sparse gradient information. The method maintains competitive accuracy across language
+    and vision tasks, with linear operators up to 2.2× faster than FP16 and training accelerated by
+    up to 35.1%.

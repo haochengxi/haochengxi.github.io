@@ -1,4 +1,201 @@
-/* override this file for custom css */
+/* Shared reading width and links for the academic sections. */
+:root {
+  --profile-link: #08677b;
+  --profile-line: rgba(82, 110, 130, .23);
+  --profile-muted: #526477;
+  --profile-award: #8d5100;
+}
+html[data-theme='dark'] {
+  --profile-link: #86dbe9;
+  --profile-line: rgba(186, 214, 235, .24);
+  --profile-muted: #aac0d6;
+  --profile-award: #f9ce7b;
+}
+
+#about, .profile-section, .publication-list {
+  width: 100%;
+  max-width: 960px;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  line-height: 1.65;
+  a { color: var(--profile-link); }
+  a:hover { text-decoration: underline; }
+}
+
+#about {
+  padding-block: 2.5rem;
+  .about-copy {
+    h4 { margin: 1.35rem 0 .55rem; font-size: 1.35rem; }
+    ul { padding-left: 1.35rem; margin-bottom: 1.35rem; }
+    li + li { margin-top: .65rem; }
+  }
+  a.btn-dark { color: #fff; }
+  .social-link { flex-wrap: wrap; }
+  .social-link a { color: inherit; }
+}
+
+html[data-theme] .profile-section a, html[data-theme] .publication-note a {
+  color: var(--profile-link);
+}
+html[data-theme='dark'] .education-section img {
+  background: #f8fafc;
+  padding: .3rem;
+  border-radius: .25rem;
+}
+html[data-theme='dark'] #logo { filter: brightness(0) invert(1); }
+
+.profile-section > h1, .research-section > h1 { margin-bottom: 1.35rem; }
+
+.position-entry {
+  border-left: 2px solid var(--profile-line);
+  padding: 0 0 1.5rem 1.5rem;
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: .4rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--profile-link);
+  }
+  &:last-child { padding-bottom: 0; }
+  header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: .75rem;
+  }
+  h2 { font-size: 1.15rem; font-weight: 700; margin: 0; }
+  span, small { color: var(--profile-muted); font-size: .9rem; }
+  p { margin: .4rem 0 0; }
+  ul { margin: .35rem 0 0; padding-left: 1.25rem; }
+}
+
+.news-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    padding: .9rem 0;
+  }
+  li + li { border-top: 1px solid var(--profile-line); }
+  .news-date {
+    font-weight: 700;
+    color: var(--profile-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  a { font-weight: 700; }
+}
+
+.honors-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2rem;
+  h2 { font-size: 1.2rem; font-weight: 700; }
+  li { margin-bottom: .65rem; }
+  small { display: block; color: var(--profile-muted); }
+}
+
+.research-filters, .publication-links, .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.research-filters {
+  justify-content: center;
+  button {
+    background: transparent;
+    border: 1px solid var(--profile-line);
+    color: inherit;
+    font-weight: 600;
+    font-size: .92rem;
+    line-height: 1.5;
+    border-radius: 1.2rem;
+    padding: .35rem .9rem;
+    &:hover { border-color: var(--profile-link); }
+    &[aria-pressed=true] {
+      color: white;
+      border-color: #08677b;
+      background-color: #08677b;
+    }
+  }
+}
+
+.research-section {
+  .distinction { font-size: .86rem; color: var(--profile-award); }
+  .project-links a, .publication-links a {
+    font-weight: 700;
+    font-size: .85rem;
+    color: var(--profile-link);
+    &:hover { text-decoration: underline; }
+  }
+  .project-links a {
+    padding: .22rem .55rem;
+    border-radius: .3rem;
+    background: rgba(58, 155, 173, .12);
+  }
+}
+
+.publication-list {
+  .publication-note {
+    margin: .9rem 0 1.5rem;
+    color: var(--profile-muted);
+    font-size: .875rem;
+  }
+  .publication-year {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.75rem;
+    &[hidden] { display: none; }
+  }
+  h2 { font-size: 1.5rem; font-weight: 700; color: var(--profile-link); }
+  ul { margin: 0; }
+  li + li { margin-top: 1rem; border-top: 1px solid var(--profile-line); padding-top: 1rem; }
+  .citation { line-height: 1.45; }
+  .citation h3 {
+    display: inline;
+    margin: 0;
+    font-size: 1.03rem;
+    line-height: inherit;
+    font-weight: 700;
+    a { color: inherit; }
+  }
+  .venue {
+    margin-left: .45rem;
+    white-space: nowrap;
+    color: var(--profile-link);
+    font-size: .87rem;
+    font-weight: 700;
+  }
+  .paper-authors {
+    margin: .28rem 0 .12rem;
+    font-size: .9rem;
+    line-height: 1.55;
+    color: var(--profile-muted);
+    a { color: inherit; }
+    strong { color: var(--profile-link); }
+  }
+  .publication-links { column-gap: 1rem; }
+}
+
+@media (max-width: 639px) {
+  .news-list li, .publication-list .publication-year, .honors-grid {
+    grid-template-columns: 1fr;
+    gap: .25rem;
+  }
+  .news-date { font-size: .9rem; }
+  .research-filters button { font-size: .85rem; padding-inline: .7rem; }
+  .publication-list .venue { display: block; margin-left: 0; }
+}
+
+#footer .container:first-child > .row { justify-content: center; }
+
 
 /* Grid flow keeps cards aligned after filtering; figures remain uncropped. */
 .projects-section {
@@ -73,22 +270,6 @@
     padding: 0 1.1rem 1.1rem;
   }
 
-  .project-tags,
-  .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .project-tags { margin-bottom: 0.9rem; }
-  .project-tags .badge {
-    padding: 0.35rem 0.5rem;
-    background: rgba(36, 132, 153, 0.12);
-    color: #236779;
-    font-weight: 500;
-  }
-  .project-links .btn { margin: 0; }
-
   @media (min-width: 640px) {
     .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -108,11 +289,6 @@
 
     .project-card[hidden] { display: none; }
   }
-}
-
-html[data-theme='dark'] .projects-section .project-tags .badge {
-  background: rgba(143, 218, 232, 0.12);
-  color: #8fdae8;
 }
 
 /* Featured/blog post cards.
@@ -138,16 +314,13 @@ body.kind-term .post-card-holder {
     max-width: 920px;
 
     .card {
+      width: 100%;
       display: grid;
       grid-template-columns: 44% 1fr;
       grid-template-rows: 1fr auto;
       overflow: hidden;
     }
 
-    /* Image fills the left column across the full card height.
-       The theme nests two <a> tags here (invalid HTML, so the browser
-       leaves an empty anchor in the flow); positioning the image
-       absolutely sidesteps that and pins it to the column. */
     .card-head {
       grid-column: 1;
       grid-row: 1 / span 2;

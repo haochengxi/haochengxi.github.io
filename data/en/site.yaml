@@ -1,12 +1,2 @@
-copyright: © 2024 Copyright.
-
-# Meta description for your site.  This will help the search engines to find your site.
-description: "Haocheng Xi is a PhD student at UC Berkeley researching efficient language and video generation models through quantization and sparsity."
-
-customMenus:
-- name: Notes
-  url: https://hossainemruz.gitbook.io/notes/
-  hideFromNavbar: false
-  showOnFooter: true
-
-navBarTitle: "Haocheng Xi's Website"
+description: "Haocheng Xi is a PhD student at UC Berkeley studying real-time video generation, world models, and efficient training and inference for language models."
+navBarTitle: "Haocheng Xi"

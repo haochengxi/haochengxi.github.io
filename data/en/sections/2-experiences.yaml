@@ -1,8 +1,8 @@
 section:
-  name: Experiences # Titre de la section (par défaut: "" )
+  name: Experience
   id: experiences # url id/slug of section *Required*
   enable: true
-  weight: 2
+  weight: 5
   showOnNavbar: true
   # Can optionally hide the title in sections
   # hideTitle: true
@@ -11,6 +11,7 @@ section:
 experiences:
 - company:
     name: Stealth Company
+    overview: Studied how to generate video in real time by combining local attention with long-range memory.
   positions:
   - designation: Intern
     start: May 2026
@@ -20,7 +21,6 @@ experiences:
     name: NVIDIA Research
     url: "https://www.nvidia.com/en-us/"
     location: San Jose, CA, USA
-    logo: images/nvidia_logo.png
     overview: Research internship at NVIDIA, advised by [Prof. Song Han](https://hanlab.mit.edu/songhan) (MIT Han Lab).
 
   positions:
@@ -35,9 +35,6 @@ experiences:
     name: NVIDIA Research
     url: "https://www.nvidia.com/en-us/"
     location: Beijing, China
-    logo: images/nvidia_logo.png
-    # darkLogo: /images/experiences/company-dark.png #(optional), Can optionally show a different logo for dark theme
-    # company overview
     overview: Research on FP8 training for large language models, advised by [Prof. Song Han](https://hanlab.mit.edu/songhan).
 
   positions:
@@ -48,5 +45,5 @@ experiences:
     # give some points about what was your responsibilities at the company.
     responsibilities:
     - Proposed [COAT](https://arxiv.org/abs/2410.19313), a memory-efficient FP8 training method that compresses optimizer states and activations.
-    - Published a first-author paper accepted at ICLR 2025, with [open-source code](https://github.com/NVlabs/COAT).
+    - Published COAT at ICLR 2025 as first author and released the [code](https://github.com/NVlabs/COAT).
     - Contributed FP8 training for vision-language models to the [NVILA project](https://arxiv.org/abs/2412.04468).

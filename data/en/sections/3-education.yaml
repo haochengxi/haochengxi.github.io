@@ -1,23 +1,18 @@
-# section information
 section:
   name: Education
   id: education
   template: sections/education.html # Use "sections/education-alt.html for alternate template.
   enable: true
-  weight: 3
+  weight: 6
   showOnNavbar: true
-  # Can optionally hide the title in sections
-  # hideTitle: true
 
 degrees:
-# ============================================ UC Berkeley ============================================
 - name: "Ph.D. in Computer Science"
   timeframe: Sep 2024 - Present
   institution:
     name: University of California, Berkeley
     url: "https://bair.berkeley.edu/"
     logo: images/berkeley_logo.png # Path of the logo image
-#    darkLogo: /images/education/college-dark.png #(optional), Can optionally show a different logo for dark theme
   grade: #(optional)
     scale: GPA
     achieved: 4
@@ -26,55 +21,17 @@ degrees:
   customSections:
   - name: Advisor
     content: "[Prof. Kurt Keutzer](https://people.eecs.berkeley.edu/~keutzer/)"
-  - name: Honors
-    content: Citadel Fellowship (2026)
-
-  publications: #(optional)
-  - title: "[arXiv 2026] Video DeltaNet: A Video-Native Hybrid Attention for Livestream Video Generation"
-    url: "https://arxiv.org/abs/2609.20744"
-  - title: "[arXiv 2026] MosaiChunk: Compositing Spatio-Temporal Memory for Autoregressive Video Generation"
-    url: "https://arxiv.org/abs/2610.02153"
-  - title: "[arXiv 2026] LeapQuant: Efficient Linear Attention with Accurate Recurrent State Quantization"
-    url: "https://arxiv.org/abs/2609.38166"
-  - title: "[NeurIPS 2026] Flash-KMeans: Fast and Memory-Efficient Exact K-Means"
-    url: "https://arxiv.org/abs/2603.09229"
-  - title: "[ICML 2026] LoSA: Locality Aware Sparse Attention in Diffusion Language Models"
-    url: "https://arxiv.org/abs/2604.12056"
-  - title: "[ICML 2026] Quant VideoGen: Auto-Regressive Long Video Generation via 2-Bit KV-Cache Quantization"
-    url: "https://arxiv.org/abs/2602.02958"
-  - title: "[Arxiv 2026] Jet-RL: Enabling On-Policy FP8 Reinforcement Learning with Unified Training and Rollout Precision Flow"
-    url: "https://arxiv.org/abs/2601.14243"
-  - title: "[MLSys 2026 Best Research Paper] StreamDiffusion V2: A Streaming System for Dynamic and Interactive Video Generation"
-    url: "https://arxiv.org/abs/2511.07399"
-  - title: "[NeurIPS 2025 Spotlight] Sparse VideoGen 2: Accelerate Video Generation with Sparse Attention via Semantic-Aware Permutation"
-    url: "https://arxiv.org/abs/2505.18875"
-  - title: "[ICML 2025] SpargeAttn: Accurate Sparse Attention Accelerating Any Model Inference"
-    url: "https://arxiv.org/abs/2502.18137"
-  - title: "[ICML 2025] QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache"
-    url: "https://arxiv.org/pdf/2502.10424"
-  - title: "[ICML 2025] Sparse VideoGen: Accelerating Video Diffusion Transformers with Spatial-Temporal Sparsity"
-    url: "https://arxiv.org/abs/2502.01776"
-  - title: "[CVPR 2025] NVILA: Efficient Frontier Visual Language Models"
-    url: "https://arxiv.org/abs/2412.04468"
-  - title: "[ICLR 2025] COAT: Compressing Optimizer states and Activations for Memory-Efficient FP8 Training"
-    url: "https://arxiv.org/abs/2410.19313"
 
   extracurricularActivities: #(optional), supports markdown
   - "Sports - Soccer, Badminton, Pool."
   - "Photography"
 
-#  customSections: #(optional)
-#    - name: Advisor
-#      content: ""
-
-# ============================================ Tsinghua University ============================================
 - name: "B.Eng. in Computer Science & Technology, Yao Class"
   timeframe: Sep 2020 - Jun 2024
   institution:
     name: Tsinghua University
     url: "https://www.tsinghua.edu.cn/en/"
     logo: images/tsinghua_logo.png # Path of the logo image
-#    darkLogo: /images/education/college-dark.png #(optional), Can optionally show a different logo for dark theme
   grade: #(optional)
     scale: GPA
     achieved: 3.83
@@ -83,28 +40,7 @@ degrees:
   customSections:
   - name: Advisors
     content: "[Prof. Jianfei Chen](https://ml.cs.tsinghua.edu.cn/~jianfei/) and [Prof. Jun Zhu](https://ml.cs.tsinghua.edu.cn/~jun/index.shtml)"
-  - name: Honors
-    content: >-
-      Fellowship of Tsinghua Xuetang Talents Program (among the top 300 of 3,000 students each year);
-      Athletic Excellence Scholarship (2022).
 
-  publications: #(optional)
-  - title: "[NeurIPS 2023] Training Transformers with 4-bit Integers"
-    url: "https://arxiv.org/abs/2306.11987"
-  - title: "[ICML 2024 Spotlight] Jetfire: Efficient and Accurate Transformer Pretraining with INT8 Data Flow and Per-Block Quantization"
-    url: "https://arxiv.org/abs/2403.12422"
-  - title: "[ICML 2025] Oscillation-Reduced MXFP4 Training for Vision Transformers"
-    url: "https://arxiv.org/abs/2502.20853"
-
-#  extracurricularActivities: #(optional), supports markdown
-#  - "Sports - Soccer, Badminton, Pool."
-#  - "Photography"
-
-#  customSections: #(optional)
-#    - name: Advisor
-#      content: ""
-
-# ============================================ University of Washington ============================================
 - name: "Visiting Student, Paul G. Allen School of Computer Science & Engineering"
   timeframe: Feb 2023 - Aug 2023
   institution:
@@ -113,12 +49,8 @@ degrees:
   - name: Advisor
     content: "[Prof. Sheng Wang](https://homes.cs.washington.edu/~swang/)"
 
-# ============================================ Beijing No. 8 High School ============================================
 - name: "Experimental Class for Gifted and Talented Youth, Excellent Graduate"
   timeframe: Sep 2015 - Jul 2020
   institution:
     name: Beijing No. 8 High School
     url: "https://www.no8ms.bj.cn/cms/ccjy/seb/"
-  customSections:
-  - name: Honors
-    content: First Prize, National Senior High School Mathematics Competition (2019)

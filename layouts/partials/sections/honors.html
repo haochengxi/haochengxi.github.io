@@ -1,0 +1,19 @@
+<section class="container anchor profile-section pb-5" id="{{ .section.id }}" aria-labelledby="honors-title">
+  <h1 class="text-center" id="honors-title">Honors &amp; Academic Service</h1>
+  <div class="honors-grid">
+    <div>
+      <h2>Honors</h2>
+      <ul class="list-unstyled">
+        {{ range .honors }}
+          <li>{{ .name }}{{ with .year }} ({{ . }}){{ end }}
+            {{ with .work }}<small>{{ . }}</small>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+    <div>
+      <h2>Conference reviewer</h2>
+      <p>{{ range $i, $venue := .review }}{{ if $i }} · {{ end }}<span class="text-nowrap">{{ $venue }}</span>{{ end }}</p>
+    </div>
+  </div>
+</section>

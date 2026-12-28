@@ -1,0 +1,8 @@
+{{ $paper := . }}
+{{ $labels := dict "url" "Paper" "proceedings" "Proceedings" "repo" "Code" "website" "Website" "weights" "Weights" "dataset" "Dataset" "inference" "Local inference" }}
+{{ range slice "url" "proceedings" "repo" "website" "weights" "dataset" "inference" }}
+  {{ $label := index $labels . }}
+  {{ with index $paper . }}
+    <a href="{{ . }}" target="_blank" rel="noopener">{{ $label }}</a>
+  {{ end }}
+{{ end }}

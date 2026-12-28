@@ -1,35 +1,30 @@
 section:
-  name: About # Title of section (default: "")
-  id: about # url id/slug of section *Required*
-  enable: true # Boolean to determine if this section is enabled (default: false)
-  weight: 1 # Order to display section in (default: alphabetical followed by weight)
-  showOnNavbar: true # Boolean to determine if a link should be shown for this section on the navbar
-  template: sections/about.html # allows you to point to a specific template.
+  name: About
+  id: about
+  enable: true
+  weight: 1
+  showOnNavbar: true
 
-# your designation
-designation: PhD Student · ML Systems Researcher
-# your company information
+designation: PhD Student
 company:
   name: University of California, Berkeley
   url: "https://bair.berkeley.edu/"
 
-# a summary about you
-summary: >-
-  I am a PhD student in Computer Science at [Berkeley AI Research (BAIR)](https://bair.berkeley.edu/),
-  UC Berkeley, advised by [Prof. Kurt Keutzer](https://people.eecs.berkeley.edu/~keutzer/).
-  My research focuses on efficient machine learning, especially quantization and sparsity,
-  to compress and accelerate language models and video generation models while preserving accuracy and robustness.
-  <br><br>
-  I graduated from the Yao Class at Tsinghua University, led by [Prof. Andrew Yao](https://iiis.tsinghua.edu.cn/yao/).
-  I work closely with [Prof. Song Han](https://hanlab.mit.edu/songhan) at MIT.
-  At Tsinghua, I was fortunate to be advised by [Prof. Jianfei Chen](https://ml.cs.tsinghua.edu.cn/~jianfei/)
-  and [Prof. Jun Zhu](https://ml.cs.tsinghua.edu.cn/~jun/index.shtml).
-  I was also a visiting student at the University of Washington, advised by [Prof. Sheng Wang](https://homes.cs.washington.edu/~swang/).
-  <br><br>
-  I received the Citadel Fellowship in 2026, and our StreamDiffusion V2 work received the Best Research Paper Award at MLSys 2026.
+summary: |
+  I’m a **third-year PhD student** in Computer Science at UC Berkeley and a member of [Berkeley AI Research (BAIR)](https://bair.berkeley.edu/).
+  I’m advised by [Prof. Kurt Keutzer](https://people.eecs.berkeley.edu/~keutzer/) and work closely with [Prof. Song Han](https://hanlab.mit.edu/songhan) at MIT.
 
-# your social links
-# give as many as you want. use font-awesome for the icons.
+  I graduated from Tsinghua University’s **Yao Class**, led by [Prof. Andrew Yao](https://iiis.tsinghua.edu.cn/en/People/Faculty/yaoqizhi.htm).
+  My advisors at Tsinghua were [Prof. Jianfei Chen](https://ml.cs.tsinghua.edu.cn/~jianfei/) and [Prof. Jun Zhu](https://ml.cs.tsinghua.edu.cn/~jun/index.shtml).
+  I also worked with [Prof. Sheng Wang](https://homes.cs.washington.edu/~swang/) during a research visit to the University of Washington.
+
+  #### Research Interests
+
+  My recent work in **machine learning and systems** focuses on efficient generative models.
+
+  - **Video generation and world models.** Exploring efficient architectures for real-time video generation, long-term memory, and interactive world modeling.
+  - **Quantized training and inference.** Designing hardware-aware algorithms and systems to improve the computational and memory efficiency of language models.
+
 socialLinks:
 - name: Email
   icon: "fas fa-envelope"
@@ -53,43 +48,5 @@ socialLinks:
 
 # your resume. this file path should be relative to you "static" directory
 resourceLinks:
-- title: "My Resume"
+- title: "Résumé"
   url: "files/resume.pdf"
-
-# Show your badges
-# You can show your verifiable certificates from https://www.credly.com.
-# You can also show a circular bar indicating the level of expertise on a certain skill
-badges:
-#- type: certification
-#  name: Tsinghua University
-#  badge: "assets/images/tsinghua_logo.png"
-
-- type: soft-skill-indicator
-  name: Large Language Models
-  percentage: 100
-  color: blue
-
-- type: soft-skill-indicator
-  name: Diffusion Models
-  percentage: 100
-  color: yellow
-
-- type: soft-skill-indicator
-  name: Efficiency
-  percentage: 100
-  color: orange
-
-- type: soft-skill-indicator
-  name: Quantization
-  percentage: 100
-  color: pink
-
-- type: soft-skill-indicator
-  name: Sparsity
-  percentage: 100
-  color: green
-
-- type: soft-skill-indicator
-  name: Reasoning
-  percentage: 100
-  color: "#c9184a"

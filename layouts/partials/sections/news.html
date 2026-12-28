@@ -1,0 +1,8 @@
+<section class="container anchor profile-section pb-5" id="{{ .section.id }}" aria-labelledby="news-title">
+  <h1 class="text-center" id="news-title">{{ .section.name }}</h1>
+  <ul class="news-list">
+    {{ range .entries }}
+      <li><span class="news-date">{{ .date }}</span><div>{{ .text | markdownify }}</div></li>
+    {{ end }}
+  </ul>
+</section>

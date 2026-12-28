@@ -1,64 +1,25 @@
-# section information
 section:
-  name: Skills
+  name: Honors & Service
   id: skills
+  template: sections/honors.html
   enable: true
-  weight: 6
+  weight: 7
   showOnNavbar: true
-  filter: true
-  # Can optionally hide the title in sections
-  # hideTitle: true
 
-# filter buttons
-buttons:
-- name: All
-  filter: "all"
-- name: Basic
-  filter: "basic"
-- name: Language
-  filter: "language"
-- name: Package
-  filter: "package"
-  
-# Your Skills.
-# Give a summary of you each skill in the summary section.
-skills:
-- name: PyTorch
-  logo: images/pytorch_logo.png
-  summary: "Model training and inference with PyTorch, Transformers, PEFT, TransformerEngine, and VeRL."
-  categories: ["package"]
-  url: "https://pytorch.org/"
+honors:
+- year: 2026
+  name: Citadel Fellowship
+- year: 2026
+  name: MLSys Best Research Paper Award
+  work: StreamDiffusion V2
+- year: 2022
+  name: Athletic Excellence Scholarship
+- year: 2019
+  name: First Prize, National Senior High School Mathematics Competition
 
-- name: Python
-  logo: images/python_logo.png
-  summary: "Python for machine learning research and systems development."
-  categories: ["language"]
-  url: "https://www.python.org/"
-
-- name: CUDA
-  logo: images/cuda_logo.png
-  summary: "Custom GPU kernels in CUDA and Triton."
-  categories: ["language"]
-  url: "https://developer.nvidia.com/cuda-toolkit"
-
-- name: Triton
-  summary: "GPU kernel development with Triton."
-  categories: ["package"]
-
-- name: C++
-  summary: "C++ programming for machine learning systems."
-  categories: ["language"]
-
-- name: Bash & Git
-  summary: "Shell scripting and version control for research workflows."
-  categories: ["basic"]
-
-- name: LaTeX
-  logo: images/latex_logo.png
-  summary: "Scientific writing and typesetting with LaTeX."
-  categories: ["basic"]
-  url: "https://www.overleaf.com"
-
-- name: Reviewers
-  summary: "Reviewer of NeurIPS 2024/2025, ICML 2025/2026, ICLR 2025/2026, CVPR 2025/2026, ECCV 2026"
-  categories: ["basic"]
+review:
+- ICLR 2025–2027
+- ICML 2025–2026
+- CVPR 2025–2026
+- ECCV 2026
+- NeurIPS 2024–2026

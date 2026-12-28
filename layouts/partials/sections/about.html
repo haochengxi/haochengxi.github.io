@@ -1,0 +1,29 @@
+{{ $author := (index hugo.Data site.Language.Lang).author }}
+<section class="container anchor p-lg-5 about-section" id="{{ .section.id }}" aria-labelledby="about-name">
+  <div class="row pt-sm-2 pt-md-4">
+    <div class="col-sm-12">
+      <h3 class="p-1" id="about-name">{{ $author.name }}</h3>
+      <h5 class="p-1">
+        {{ .designation }} {{ i18n "at" }}
+        <a href="{{ .company.url }}" target="_blank" rel="noopener">{{ .company.name }}</a>
+      </h5>
+      <div class="p-1 about-copy">{{ .summary | markdownify }}</div>
+      <div class="text-container ms-auto">
+        <ul class="social-link d-flex">
+          {{ range .socialLinks }}
+            {{ $url := .url }}
+            {{ if eq .name "Email" }}{{ $url = printf "mailto:%s" .url }}{{ end }}
+            <li>
+              <a href="{{ $url }}" title="{{ .name }}" aria-label="{{ .name }}" target="_blank" rel="noopener">
+                <i class="{{ .icon }}" aria-hidden="true"></i>
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ range .resourceLinks }}
+        <a class="btn btn-dark" href="{{ .url | relURL }}" target="_blank" rel="noopener">{{ .title }}</a>
+      {{ end }}
+    </div>
+  </div>
+</section>

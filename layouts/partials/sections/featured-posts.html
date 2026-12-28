@@ -1,0 +1,13 @@
+<section class="container-fluid anchor pb-5 recent-posts-section" id="{{ .section.id }}" aria-labelledby="blog-title">
+  <h1 class="text-center" id="blog-title">{{ .section.name }}</h1>
+  <div class="container">
+    <div class="row" id="recent-post-cards">
+      {{/* Standalone HTML posts use a custom Type, but share the posts section. */}}
+      {{ $posts := where (where site.RegularPages "Section" "posts") "Params.hidden" "!=" true }}
+      {{ range first .section.numShow $posts.ByDate.Reverse }}
+        {{ partial "cards/post.html" . }}
+      {{ end }}
+    </div>
+    <div class="text-center"><a href="{{ "posts/" | relLangURL }}">All posts →</a></div>
+  </div>
+</section>

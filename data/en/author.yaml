@@ -23,9 +23,9 @@ contactInfo:
   github-repo:
     icon: github
     url: "https://github.com/haochengxi/"
-    text: "Github"
+    text: "GitHub"
 
-  linkedin:
+  linkedin-profile:
     icon: linkedin
     url: "https://www.linkedin.com/in/haocheng-xi-412511323/"
     text: "LinkedIn"
@@ -34,5 +34,5 @@ contactInfo:
 # a summary of what you do
 summary:
 - I am a PhD student at UC Berkeley
-- I study efficient training and inference of language and video generation models
-- My research focuses on quantization and sparsity
+- I work on real-time video generation and world models
+- I study quantized training and inference for language models

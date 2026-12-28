@@ -1,0 +1,22 @@
+<section class="container anchor pb-5 profile-section" id="{{ .section.id }}" aria-labelledby="experience-title">
+  <h1 class="text-center" id="experience-title">{{ .section.name }}</h1>
+  {{ range .experiences }}
+    {{ $company := .company }}
+    {{ range .positions }}
+      <article class="position-entry">
+        <header>
+          <h2>
+            {{ with $company.url }}<a href="{{ . }}">{{ $company.name }}</a>{{ else }}{{ $company.name }}{{ end }}
+            · {{ .designation }}
+          </h2>
+          <span>{{ .start }} – {{ .end | default "Present" }}</span>
+        </header>
+        {{ with $company.location }}<small>{{ . }}</small>{{ end }}
+        <p>{{ $company.overview | markdownify }}</p>
+        {{ with .responsibilities }}
+          <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        {{ end }}
+      </article>
+    {{ end }}
+  {{ end }}
+</section>

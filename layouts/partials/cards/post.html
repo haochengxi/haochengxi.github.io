@@ -1,0 +1,16 @@
+<article class="post-card">
+  <div class="card">
+    <a class="card-head" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+      {{ $hero := partial "helpers/get-hero.html" (dict "context" . "width" "800x") }}
+      <img class="card-img-top" src="{{ $hero.RelPermalink }}" alt="" loading="lazy">
+    </a>
+    <div class="card-body">
+      <h5 class="card-title"><a class="post-card-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h5>
+      <p class="card-text post-summary">{{ .Summary | plainify }}</p>
+    </div>
+    <div class="card-footer">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_full" }}</time>
+      <a class="float-end btn btn-outline-info btn-sm" href="{{ .RelPermalink }}">{{ i18n "read" }}</a>
+    </div>
+  </div>
+</article>
