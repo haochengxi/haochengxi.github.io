@@ -8,5 +8,5 @@ section:
 summary: |
   My recent work in **machine learning and systems** focuses on efficient generative models.
 
-  - **Video generation and world models.** Exploring efficient architectures for real-time video generation, long-term memory, and interactive world modeling.
-  - **Quantized training and inference.** Designing hardware-aware algorithms and systems to improve the computational and memory efficiency of language models.
+  - For **video generation**, I design efficient architectures that enable real-time interaction.
+  - For **language models**, I develop hardware-aware methods for **quantized training and inference**.

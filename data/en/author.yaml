@@ -34,5 +34,5 @@ contactInfo:
 # a summary of what you do
 summary:
 - I am a PhD student at UC Berkeley
-- I work on real-time video generation and world models
+- I work on real-time video generation
 - I study quantized training and inference for language models
