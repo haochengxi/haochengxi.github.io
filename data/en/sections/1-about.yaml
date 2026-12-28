@@ -2,8 +2,8 @@ section:
   name: About
   id: about
   enable: true
-  weight: 1
-  showOnNavbar: true
+  weight: 0
+  showOnNavbar: false # Home now opens this section.
 
 designation: PhD Student
 company:
@@ -18,31 +18,24 @@ summary: |
   My advisors at Tsinghua were [Prof. Jianfei Chen](https://ml.cs.tsinghua.edu.cn/~jianfei/) and [Prof. Jun Zhu](https://ml.cs.tsinghua.edu.cn/~jun/index.shtml).
   I also worked with [Prof. Sheng Wang](https://homes.cs.washington.edu/~swang/) during a research visit to the University of Washington.
 
-  #### Research Interests
-
-  My recent work in **machine learning and systems** focuses on efficient generative models.
-
-  - **Video generation and world models.** Exploring efficient architectures for real-time video generation, long-term memory, and interactive world modeling.
-  - **Quantized training and inference.** Designing hardware-aware algorithms and systems to improve the computational and memory efficiency of language models.
-
 socialLinks:
 - name: Email
   icon: "fas fa-envelope"
   url: "xihc@berkeley.edu"
 
-- name: google-scholar
+- name: Google Scholar
   icon: "fab fa-google-scholar"
   url: "https://scholar.google.com/citations?user=klZ2MMcAAAAJ&hl=en"
 
-- name: twitter
+- name: Twitter / X
   icon: "fab fa-twitter"
   url: "https://x.com/HaochengXiUCB"
 
-- name: github
+- name: GitHub
   icon: "fab fa-github"
   url: "https://github.com/haochengxi/"
 
-- name: linkedin
+- name: LinkedIn
   icon: "fab fa-linkedin"
   url: "https://www.linkedin.com/in/haocheng-xi-412511323/"
 

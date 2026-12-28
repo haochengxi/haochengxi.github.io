@@ -1,0 +1,12 @@
+section:
+  name: Research Interests
+  id: research-interests
+  enable: true
+  weight: 1
+  showOnNavbar: false
+
+summary: |
+  My recent work in **machine learning and systems** focuses on efficient generative models.
+
+  - **Video generation and world models.** Exploring efficient architectures for real-time video generation, long-term memory, and interactive world modeling.
+  - **Quantized training and inference.** Designing hardware-aware algorithms and systems to improve the computational and memory efficiency of language models.

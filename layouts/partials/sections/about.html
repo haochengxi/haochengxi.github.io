@@ -1,29 +1,43 @@
 {{ $author := (index hugo.Data site.Language.Lang).author }}
-<section class="container anchor p-lg-5 about-section" id="{{ .section.id }}" aria-labelledby="about-name">
-  <div class="row pt-sm-2 pt-md-4">
-    <div class="col-sm-12">
-      <h3 class="p-1" id="about-name">{{ $author.name }}</h3>
-      <h5 class="p-1">
-        {{ .designation }} {{ i18n "at" }}
-        <a href="{{ .company.url }}" target="_blank" rel="noopener">{{ .company.name }}</a>
-      </h5>
-      <div class="p-1 about-copy">{{ .summary | markdownify }}</div>
-      <div class="text-container ms-auto">
-        <ul class="social-link d-flex">
-          {{ range .socialLinks }}
-            {{ $url := .url }}
-            {{ if eq .name "Email" }}{{ $url = printf "mailto:%s" .url }}{{ end }}
-            <li>
-              <a href="{{ $url }}" title="{{ .name }}" aria-label="{{ .name }}" target="_blank" rel="noopener">
-                <i class="{{ .icon }}" aria-hidden="true"></i>
-              </a>
-            </li>
+<section id="home" aria-labelledby="about-name">
+  <div id="{{ .section.id }}">
+    <div class="profile-sidebar">
+      {{ with resources.Get site.Params.background }}
+        {{ $mountain := .Fit "1920x1600 webp q85" }}
+        <img class="profile-mountain" src="{{ $mountain.RelPermalink }}" width="{{ $mountain.Width }}"
+             height="{{ $mountain.Height }}" alt="">
+      {{ end }}
+      {{ with resources.Get $author.image }}
+        {{ $portrait := .Fit "560x560 webp q90" }}
+        <img class="profile-portrait" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}"
+             height="{{ $portrait.Height }}" alt="{{ $author.name }}" fetchpriority="high">
+      {{ end }}
+      <div class="profile-contact">
+        {{ range where .socialLinks "name" "Email" }}
+          <a class="profile-email" href="mailto:{{ .url }}">{{ .url }}</a>
+        {{ end }}
+        <ul class="profile-links" aria-label="Research and social profiles">
+          {{ range where .socialLinks "name" "ne" "Email" }}
+          <li>
+            <a href="{{ .url }}" title="{{ .name }}" aria-label="{{ .name }}" target="_blank" rel="noopener">
+              <i class="{{ .icon }}" aria-hidden="true"></i>
+            </a>
+          </li>
           {{ end }}
         </ul>
+        {{ range .resourceLinks }}
+          <a class="profile-resume" href="{{ .url | relURL }}" target="_blank" rel="noopener">
+            <i class="far fa-file-pdf" aria-hidden="true"></i>{{ .title }}
+          </a>
+        {{ end }}
       </div>
-      {{ range .resourceLinks }}
-        <a class="btn btn-dark" href="{{ .url | relURL }}" target="_blank" rel="noopener">{{ .title }}</a>
-      {{ end }}
+    </div>
+    <div class="profile-intro">
+      <header class="profile-heading">
+        <h1 id="about-name">{{ $author.name }}</h1>
+        <p>{{ .designation }} {{ i18n "at" }} <a href="{{ .company.url }}">{{ .company.name }}</a></p>
+      </header>
+      {{ .summary | markdownify }}
     </div>
   </div>
 </section>
