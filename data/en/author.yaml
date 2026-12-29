@@ -15,10 +15,10 @@ contactInfo:
     url: "https://scholar.google.com/citations?user=klZ2MMcAAAAJ&hl=en"
     text: "Google Scholar"
 
-  twitter:
-    icon: twitter
+  x:
+    icon: x-twitter
     url: "https://x.com/HaochengXiUCB"
-    text: "Twitter / X"
+    text: "X"
 
   github-repo:
     icon: github

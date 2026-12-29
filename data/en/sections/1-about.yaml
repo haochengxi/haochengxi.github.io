@@ -27,8 +27,8 @@ socialLinks:
   icon: "fab fa-google-scholar"
   url: "https://scholar.google.com/citations?user=klZ2MMcAAAAJ&hl=en"
 
-- name: Twitter / X
-  icon: "fab fa-twitter"
+- name: X
+  icon: "fab fa-x-twitter"
   url: "https://x.com/HaochengXiUCB"
 
 - name: GitHub
