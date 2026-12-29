@@ -45,7 +45,8 @@ html[data-theme='light'] #navbar-theme-icon-svg { filter: none; }
   max-width: none;
   padding: 0;
   display: grid;
-  grid-template-columns: clamp(16rem, 35%, 46rem) minmax(0, 1fr);
+  // Keep the 35/65 split up to 90rem, then share extra space equally.
+  grid-template-columns: minmax(35%, calc(50% - 13.5rem)) minmax(0, 1fr);
   .profile-sidebar {
     position: relative;
     overflow: hidden;
@@ -75,10 +76,11 @@ html[data-theme='light'] #navbar-theme-icon-svg { filter: none; }
     height: 100%;
     object-fit: cover;
     object-position: 24% center;
-    // Keep the summit beside the portrait as the panel widens.
+    // Crop on the right to keep the summit beside the centered portrait.
     @media (min-width: 1000px) {
-      height: clamp(100%, 38vw, 50rem);
-      object-position: left center;
+      max-width: none;
+      width: calc(100% + 20rem);
+      object-position: left 27%;
     }
   }
   .profile-portrait {
@@ -123,8 +125,9 @@ html[data-theme='light'] #navbar-theme-icon-svg { filter: none; }
     }
   }
   .profile-intro {
-    align-self: center;
-    max-width: 57rem;
+    place-self: center;
+    width: 100%;
+    max-width: 58.5rem;
     padding: 5rem clamp(2rem, 4.5vw, 5rem);
     > p:last-child { margin-bottom: 0; }
   }
